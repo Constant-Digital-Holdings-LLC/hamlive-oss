@@ -92,7 +92,10 @@ function startApp() {
         cwd: root,
         stdio: 'inherit',
         env: process.env,
-        detached: !isWin
+        detached: !isWin,
+        // Node >= 18.20.2 / 20.12.2 refuses to spawn .cmd/.bat files without a
+        // shell (CVE-2024-27980) and throws EINVAL, so Windows needs shell: true.
+        shell: isWin
     });
 
     const killChildTree = signal => {
